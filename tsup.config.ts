@@ -13,12 +13,12 @@ export default defineConfig({
 	clean: true,
 	outExtension({ format }) {
 		return {
-			js: format === "cjs" ? ".cjs" : ".js",
+			js: format === "cjs" ? ".cjs" : ".js"
 		};
 	},
 	external: ["@microsoft/teams.cards"],
 	dts: {
 		resolve: true,
-		entry: ["src/index.ts"],
-	},
+		entry: ["src/index.ts"]
+	}
 });

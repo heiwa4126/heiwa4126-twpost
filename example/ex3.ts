@@ -13,34 +13,34 @@ const chartData = [
 	{ legend: "キウイ", value: 179 },
 	{ legend: "リンゴ", value: 143 },
 	{ legend: "モモ", value: 98 },
-	{ legend: "ナシ", value: 59 },
+	{ legend: "ナシ", value: 59 }
 ];
 
 const card = new AdaptiveCard(
 	// タイトル
 	new TextBlock("**結果発表** (ID=USO800)", {
 		wrap: true,
-		size: "Large",
+		size: "Large"
 	}),
 
 	// ドーナツチャート
 	new DonutChart({
-		title: "New Chart.Donut",
+		title: "New Chart.Donut"
 	}).withData(
 		...chartData.map(
 			(item) =>
 				new DonutChartData({
 					legend: item.legend,
-					value: item.value,
-				}),
-		),
-	),
+					value: item.value
+				})
+		)
+	)
 
 	// 代替として表形式でデータも表示
 	// new FactSet().withFacts(...chartData.map((item) => new Fact(item.legend, item.value.toString()))),
 ).withOptions({
 	version: "1.5",
-	$schema: SCHEMA_URL,
+	$schema: SCHEMA_URL
 });
 
 const result = await postCard(webhookUrl, card);

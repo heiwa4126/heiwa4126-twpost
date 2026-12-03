@@ -2,6 +2,23 @@
 	"name": "@heiwa4126/twpost",
 	"version": "0.0.4",
 	"description": "A package of functions for posting messages in Adaptive Cards format to Teams Workflows webhooks",
+	"keywords": [
+		"adaptive-cards",
+		"commonjs",
+		"esm",
+		"github-actions",
+		"microsoft-teams",
+		"package",
+		"sigstore",
+		"trusted-publishing",
+		"typescript"
+	],
+	"license": "MIT",
+	"author": "heiwa4126 <heiwa4126@gmail.com>",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/heiwa4126/heiwa4126-twpost.git"
+	},
 	"type": "module",
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.js",
@@ -22,9 +39,9 @@
 		"test": "vitest run",
 		"test:run": "vitest run",
 		"test:watch": "vitest --watch",
-		"lint": "biome lint .",
+		"lint": "oxlint",
 		"lint:full": "biome lint . --fix && tsc --noEmit && actionlint -verbose",
-		"format": "biome format --write .",
+		"format": "oxfmt",
 		"format:full": "npm pkg fix && biome format --write . && dprint fmt && textlint --fix \"**/*.md\"",
 		"smoketest": "node ./example/st.mjs && node ./example/st.cjs",
 		"ex1": ". .env && tsx ./example/ex1.ts",
@@ -35,27 +52,9 @@
 		"ex6": ". .env && tsx ./example/ex6.ts",
 		"security": "trivy fs --skip-dirs node_modules,cdk.out . && trivy config --skip-dirs node_modules,cdk.out .",
 		"audit": "npm audit && trivy fs --scanners vuln package.json",
-		"types": "curl -s https://adaptivecards.io/schemas/1.5.0/adaptive-card.json | npx json-schema-to-typescript --no-additionalProperties > src/adaptive-card-v1.5.d.ts"
-	},
-	"keywords": [
-		"adaptive-cards",
-		"microsoft-teams",
-		"typescript",
-		"package",
-		"esm",
-		"commonjs",
-		"sigstore",
-		"trusted-publishing",
-		"github-actions"
-	],
-	"author": "heiwa4126 <heiwa4126@gmail.com>",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/heiwa4126/heiwa4126-twpost.git"
-	},
-	"license": "MIT",
-	"engines": {
-		"node": ">=18"
+		"types": "curl -s https://adaptivecards.io/schemas/1.5.0/adaptive-card.json | npx json-schema-to-typescript --no-additionalProperties > src/adaptive-card-v1.5.d.ts",
+		"check": "oxfmt && oxlint --fix",
+		"lint-tsc": "tsc --noEmit"
 	},
 	"devDependencies": {
 		"@types/node": "^26.0.1",
@@ -66,5 +65,8 @@
 	},
 	"peerDependencies": {
 		"@microsoft/teams.cards": ">=2.0.0 <2.1.0"
+	},
+	"engines": {
+		"node": ">=18"
 	}
 }

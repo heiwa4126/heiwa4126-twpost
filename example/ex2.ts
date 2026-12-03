@@ -16,14 +16,14 @@ const rawCard = {
 		{
 			type: "TextBlock",
 			wrap: true,
-			text: "**処理を開始しました** (ID=USO800)",
+			text: "**処理を開始しました** (ID=USO800)"
 		},
 		{
 			type: "ProgressRing", // ProgressRing は生objectを使うしかない
 			label: "処理進行中...",
 			labelPosition: "After",
-			size: "Tiny",
-		},
+			size: "Tiny"
+		}
 	],
 	actions: [
 		{
@@ -31,14 +31,14 @@ const rawCard = {
 			iconUrl: "icon:CalendarCancel",
 			style: "destructive",
 			title: "キャンセル",
-			url: "https://api.example.com/cancel?id=uso800",
+			url: "https://api.example.com/cancel?id=uso800"
 		},
 		{
 			type: "Action.OpenUrl",
 			title: "処理の説明",
-			url: "https://api.example.com/description?id=uso800",
-		},
-	],
+			url: "https://api.example.com/description?id=uso800"
+		}
+	]
 };
 
 const result = await postRawCard(webhookUrl, rawCard);

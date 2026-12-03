@@ -41,20 +41,20 @@ import { postCard, displayWebhookResult, SCHEMA_URL } from "@heiwa4126/twpost";
 import { AdaptiveCard, DonutChart, DonutChartData, TextBlock } from "@microsoft/teams.cards";
 
 const card = new AdaptiveCard(
-  new TextBlock("**結果発表**", {
-    wrap: true,
-    size: "Large",
-  }),
-  new DonutChart({
-    title: "売上データ",
-  }).withData(
-    new DonutChartData({ legend: "バナナ", value: 292 }),
-    new DonutChartData({ legend: "キウイ", value: 179 }),
-    new DonutChartData({ legend: "リンゴ", value: 143 })
-  )
+	new TextBlock("**結果発表**", {
+		wrap: true,
+		size: "Large"
+	}),
+	new DonutChart({
+		title: "売上データ"
+	}).withData(
+		new DonutChartData({ legend: "バナナ", value: 292 }),
+		new DonutChartData({ legend: "キウイ", value: 179 }),
+		new DonutChartData({ legend: "リンゴ", value: 143 })
+	)
 ).withOptions({
-  version: "1.5",
-  $schema: SCHEMA_URL,
+	version: "1.5",
+	$schema: SCHEMA_URL
 });
 
 const result = await postCard(webhookUrl, card);
@@ -69,29 +69,29 @@ Adaptive Card Designer で作成した JSON を直接使用：
 import { postRawCard, displayWebhookResult, SCHEMA_URL } from "@heiwa4126/twpost";
 
 const rawCard = {
-  type: "AdaptiveCard",
-  $schema: SCHEMA_URL,
-  version: "1.5",
-  body: [
-    {
-      type: "TextBlock",
-      wrap: true,
-      text: "**処理を開始しました** (ID=USO800)",
-    },
-    {
-      type: "ProgressRing", // 最新のスキーマにないがTeamsでは表示される
-      label: "処理進行中...",
-      labelPosition: "After",
-      size: "Tiny",
-    },
-  ],
-  actions: [
-    {
-      type: "Action.OpenUrl",
-      title: "キャンセル",
-      url: "https://api.example.com/cancel?id=uso800",
-    },
-  ],
+	type: "AdaptiveCard",
+	$schema: SCHEMA_URL,
+	version: "1.5",
+	body: [
+		{
+			type: "TextBlock",
+			wrap: true,
+			text: "**処理を開始しました** (ID=USO800)"
+		},
+		{
+			type: "ProgressRing", // 最新のスキーマにないがTeamsでは表示される
+			label: "処理進行中...",
+			labelPosition: "After",
+			size: "Tiny"
+		}
+	],
+	actions: [
+		{
+			type: "Action.OpenUrl",
+			title: "キャンセル",
+			url: "https://api.example.com/cancel?id=uso800"
+		}
+	]
 };
 
 const result = await postRawCard(webhookUrl, rawCard);
@@ -107,38 +107,38 @@ import { postCard, displayWebhookResult, SCHEMA_URL } from "@heiwa4126/twpost";
 import type { IAdaptiveCard } from "@microsoft/teams.cards";
 
 const card: IAdaptiveCard = {
-  type: "AdaptiveCard",
-  $schema: SCHEMA_URL,
-  version: "1.5",
-  body: [
-    {
-      type: "TextBlock",
-      wrap: true,
-      text: "**処理を開始しました** (ID=USO800)",
-    },
-    // ProgressRing は最新のスキーマにないが Teams では表示される
-    // unknown キャストで型チェックを回避
-    {
-      type: "ProgressRing",
-      label: "処理進行中...",
-      labelPosition: "After",
-      size: "Tiny",
-    } as unknown as IAdaptiveCard["body"][0],
-  ],
-  actions: [
-    {
-      type: "Action.OpenUrl",
-      iconUrl: "icon:CalendarCancel",
-      style: "destructive",
-      title: "キャンセル",
-      url: "https://api.example.com/cancel?id=uso800",
-    },
-    {
-      type: "Action.OpenUrl",
-      title: "処理の説明",
-      url: "https://api.example.com/description?id=uso800",
-    },
-  ],
+	type: "AdaptiveCard",
+	$schema: SCHEMA_URL,
+	version: "1.5",
+	body: [
+		{
+			type: "TextBlock",
+			wrap: true,
+			text: "**処理を開始しました** (ID=USO800)"
+		},
+		// ProgressRing は最新のスキーマにないが Teams では表示される
+		// unknown キャストで型チェックを回避
+		{
+			type: "ProgressRing",
+			label: "処理進行中...",
+			labelPosition: "After",
+			size: "Tiny"
+		} as unknown as IAdaptiveCard["body"][0]
+	],
+	actions: [
+		{
+			type: "Action.OpenUrl",
+			iconUrl: "icon:CalendarCancel",
+			style: "destructive",
+			title: "キャンセル",
+			url: "https://api.example.com/cancel?id=uso800"
+		},
+		{
+			type: "Action.OpenUrl",
+			title: "処理の説明",
+			url: "https://api.example.com/description?id=uso800"
+		}
+	]
 };
 
 const result = await postCard(webhookUrl, card);

@@ -18,14 +18,14 @@ const card: IAdaptiveCard = {
 			type: "Image",
 			url: "https://raw.githubusercontent.com/OfficeDev/Microsoft-Teams-Card-Samples/main/samples/author-highlight-video/assets/video_image.png",
 			altText: "3 Minute Energy Flow with Kayo Video",
-			style: "RoundedCorners",
+			style: "RoundedCorners"
 		},
 		{
 			type: "TextBlock",
 			text: "3 Minute Energy Flow with Kayo",
 			wrap: true,
 			size: "Large",
-			weight: "Bolder",
+			weight: "Bolder"
 		},
 		{
 			type: "ColumnSet",
@@ -40,10 +40,10 @@ const card: IAdaptiveCard = {
 							width: "24px",
 							height: "24px",
 							style: "Person",
-							altText: "Avatar of Kayo Miwa",
-						},
+							altText: "Avatar of Kayo Miwa"
+						}
 					],
-					verticalContentAlignment: "Center",
+					verticalContentAlignment: "Center"
 				},
 				{
 					type: "Column",
@@ -52,25 +52,25 @@ const card: IAdaptiveCard = {
 						{
 							type: "TextBlock",
 							text: "Kayo Miwa",
-							wrap: true,
-						},
+							wrap: true
+						}
 					],
 					spacing: "Small",
-					verticalContentAlignment: "Center",
-				},
-			],
+					verticalContentAlignment: "Center"
+				}
+			]
 		},
 		{
 			type: "TextBlock",
 			targetWidth: "atLeast:Narrow", // ここだけ変えた
 			text: "Feeling sluggish or sleepy? Try this quick 3 minute flow to awaken your body and mind! All you need is a little space, and get ready to stretch your arms and legs.",
-			wrap: true,
+			wrap: true
 		},
 		{
 			type: "TextBlock",
 			targetWidth: "VeryNarrow",
 			text: "Feeling sluggish or sleepy? Try this quick 3 minute flow to awaken your body and...",
-			wrap: true,
+			wrap: true
 		},
 		{
 			type: "ActionSet",
@@ -78,17 +78,17 @@ const card: IAdaptiveCard = {
 				{
 					type: "Action.OpenUrl",
 					title: "Open",
-					url: "https://adaptivecards.io/",
+					url: "https://adaptivecards.io/"
 				},
 				{
 					type: "Action.OpenUrl",
 					title: "Remind me",
 					url: "https://adaptivecards.io/",
-					iconUrl: "icon:AlertUrgent",
-				},
-			],
-		},
-	],
+					iconUrl: "icon:AlertUrgent"
+				}
+			]
+		}
+	]
 };
 
 const result = await postCard(webhookUrl, card);

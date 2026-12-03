@@ -16,7 +16,7 @@ const card: IAdaptiveCard = {
 			text: "Please fill out the below form to send a game purchase request.",
 			wrap: true,
 			type: "TextBlock",
-			style: "heading",
+			style: "heading"
 		},
 		{
 			columns: [
@@ -28,30 +28,30 @@ const card: IAdaptiveCard = {
 								{ title: "Call of Duty", value: "call_of_duty" },
 								{ title: "Death's Door", value: "deaths_door" },
 								{ title: "Grand Theft Auto V", value: "grand_theft" },
-								{ title: "Minecraft", value: "minecraft" },
+								{ title: "Minecraft", value: "minecraft" }
 							],
 							style: "filtered",
 							placeholder: "Search for a game",
 							id: "choiceGameSingle",
 							type: "Input.ChoiceSet",
-							label: "Game:",
-						},
+							label: "Game:"
+						}
 					],
-					type: "Column",
-				},
+					type: "Column"
+				}
 			],
-			type: "ColumnSet",
-		},
+			type: "ColumnSet"
+		}
 	],
 	actions: [
 		{
 			title: "Request purchase",
 			type: "Action.Execute",
-			data: { action: "purchase_item" },
-		},
+			data: { action: "purchase_item" }
+		}
 	],
 	$schema: SCHEMA_URL,
-	version: "1.5",
+	version: "1.5"
 };
 
 const result = await postCard(webhookUrl, card);

@@ -38,20 +38,20 @@ import { postCard, displayWebhookResult, SCHEMA_URL } from "@heiwa4126/twpost";
 import { AdaptiveCard, DonutChart, DonutChartData, TextBlock } from "@microsoft/teams.cards";
 
 const card = new AdaptiveCard(
-  new TextBlock("**Results Announcement**", {
-    wrap: true,
-    size: "Large",
-  }),
-  new DonutChart({
-    title: "Sales Data",
-  }).withData(
-    new DonutChartData({ legend: "Banana", value: 292 }),
-    new DonutChartData({ legend: "Kiwi", value: 179 }),
-    new DonutChartData({ legend: "Apple", value: 143 })
-  )
+	new TextBlock("**Results Announcement**", {
+		wrap: true,
+		size: "Large"
+	}),
+	new DonutChart({
+		title: "Sales Data"
+	}).withData(
+		new DonutChartData({ legend: "Banana", value: 292 }),
+		new DonutChartData({ legend: "Kiwi", value: 179 }),
+		new DonutChartData({ legend: "Apple", value: 143 })
+	)
 ).withOptions({
-  version: "1.5",
-  $schema: SCHEMA_URL,
+	version: "1.5",
+	$schema: SCHEMA_URL
 });
 
 const result = await postCard(webhookUrl, card);
@@ -66,29 +66,29 @@ Use JSON created directly with Adaptive Card Designer:
 import { postRawCard, displayWebhookResult, SCHEMA_URL } from "@heiwa4126/twpost";
 
 const rawCard = {
-  type: "AdaptiveCard",
-  $schema: SCHEMA_URL,
-  version: "1.5",
-  body: [
-    {
-      type: "TextBlock",
-      wrap: true,
-      text: "**Processing started** (ID=USO800)",
-    },
-    {
-      type: "ProgressRing", // Not in the latest schema but renders in Teams
-      label: "Processing...",
-      labelPosition: "After",
-      size: "Tiny",
-    },
-  ],
-  actions: [
-    {
-      type: "Action.OpenUrl",
-      title: "Cancel",
-      url: "https://api.example.com/cancel?id=uso800",
-    },
-  ],
+	type: "AdaptiveCard",
+	$schema: SCHEMA_URL,
+	version: "1.5",
+	body: [
+		{
+			type: "TextBlock",
+			wrap: true,
+			text: "**Processing started** (ID=USO800)"
+		},
+		{
+			type: "ProgressRing", // Not in the latest schema but renders in Teams
+			label: "Processing...",
+			labelPosition: "After",
+			size: "Tiny"
+		}
+	],
+	actions: [
+		{
+			type: "Action.OpenUrl",
+			title: "Cancel",
+			url: "https://api.example.com/cancel?id=uso800"
+		}
+	]
 };
 
 const result = await postRawCard(webhookUrl, rawCard);
@@ -104,38 +104,38 @@ import { postCard, displayWebhookResult, SCHEMA_URL } from "@heiwa4126/twpost";
 import type { IAdaptiveCard } from "@microsoft/teams.cards";
 
 const card: IAdaptiveCard = {
-  type: "AdaptiveCard",
-  $schema: SCHEMA_URL,
-  version: "1.5",
-  body: [
-    {
-      type: "TextBlock",
-      wrap: true,
-      text: "**Processing started** (ID=USO800)",
-    },
-    // ProgressRing is not in the latest schema but renders in Teams
-    // Use unknown cast to bypass type checking
-    {
-      type: "ProgressRing",
-      label: "Processing...",
-      labelPosition: "After",
-      size: "Tiny",
-    } as unknown as IAdaptiveCard["body"][0],
-  ],
-  actions: [
-    {
-      type: "Action.OpenUrl",
-      iconUrl: "icon:CalendarCancel",
-      style: "destructive",
-      title: "Cancel",
-      url: "https://api.example.com/cancel?id=uso800",
-    },
-    {
-      type: "Action.OpenUrl",
-      title: "Process Description",
-      url: "https://api.example.com/description?id=uso800",
-    },
-  ],
+	type: "AdaptiveCard",
+	$schema: SCHEMA_URL,
+	version: "1.5",
+	body: [
+		{
+			type: "TextBlock",
+			wrap: true,
+			text: "**Processing started** (ID=USO800)"
+		},
+		// ProgressRing is not in the latest schema but renders in Teams
+		// Use unknown cast to bypass type checking
+		{
+			type: "ProgressRing",
+			label: "Processing...",
+			labelPosition: "After",
+			size: "Tiny"
+		} as unknown as IAdaptiveCard["body"][0]
+	],
+	actions: [
+		{
+			type: "Action.OpenUrl",
+			iconUrl: "icon:CalendarCancel",
+			style: "destructive",
+			title: "Cancel",
+			url: "https://api.example.com/cancel?id=uso800"
+		},
+		{
+			type: "Action.OpenUrl",
+			title: "Process Description",
+			url: "https://api.example.com/description?id=uso800"
+		}
+	]
 };
 
 const result = await postCard(webhookUrl, card);

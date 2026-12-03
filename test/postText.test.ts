@@ -5,7 +5,7 @@ import {
 	postCard,
 	postRawCard,
 	postText,
-	type WebHookResponse,
+	type WebHookResponse
 } from "../src/postText";
 
 // fetch をモック
@@ -28,7 +28,7 @@ describe("postText", () => {
 			const testResponse: WebHookResponse = {
 				payload: '{"test": "data"}',
 				statusCode: 200,
-				response: "OK",
+				response: "OK"
 			};
 
 			displayWebhookResult(testResponse);
@@ -42,7 +42,7 @@ describe("postText", () => {
 			// Mock successful response
 			mockFetch.mockResolvedValueOnce({
 				status: 200,
-				text: () => Promise.resolve("1"),
+				text: () => Promise.resolve("1")
 			});
 
 			const result = await postText(testWebhookUrl, testText);
@@ -53,10 +53,10 @@ describe("postText", () => {
 				expect.objectContaining({
 					method: "POST",
 					headers: {
-						"Content-Type": "application/json",
+						"Content-Type": "application/json"
 					},
-					body: expect.stringContaining(testText),
-				}),
+					body: expect.stringContaining(testText)
+				})
 			);
 
 			expect(result.statusCode).toBe(200);
@@ -67,7 +67,7 @@ describe("postText", () => {
 		it("should handle markdown in text", async () => {
 			mockFetch.mockResolvedValueOnce({
 				status: 200,
-				text: () => Promise.resolve("1"),
+				text: () => Promise.resolve("1")
 			});
 
 			const markdownText = "**Bold** and *italic* text";
@@ -85,12 +85,12 @@ describe("postText", () => {
 		it("should send an AdaptiveCard via postRawCard", async () => {
 			mockFetch.mockResolvedValueOnce({
 				status: 200,
-				text: () => Promise.resolve("1"),
+				text: () => Promise.resolve("1")
 			});
 
 			const card = new AdaptiveCard(new TextBlock("Test message", { wrap: true })).withOptions({
 				version: "1.5",
-				$schema: "http://adaptivecards.io/schemas/adaptive-card.json",
+				$schema: "http://adaptivecards.io/schemas/adaptive-card.json"
 			});
 
 			const result = await postCard(testWebhookUrl, card);
@@ -105,13 +105,13 @@ describe("postText", () => {
 		it("should send a POST request with correct headers and body structure", async () => {
 			mockFetch.mockResolvedValueOnce({
 				status: 200,
-				text: () => Promise.resolve("1"),
+				text: () => Promise.resolve("1")
 			});
 
 			const testPayload = {
 				type: "AdaptiveCard",
 				version: "1.5",
-				body: [{ type: "TextBlock", text: "Test" }],
+				body: [{ type: "TextBlock", text: "Test" }]
 			};
 
 			const result = await postRawCard(testWebhookUrl, testPayload);
@@ -122,13 +122,13 @@ describe("postText", () => {
 					attachments: [
 						{
 							contentType: "application/vnd.microsoft.card.adaptive",
-							content: testPayload,
-						},
-					],
+							content: testPayload
+						}
+					]
 				}),
 				headers: {
-					"Content-Type": "application/json",
-				},
+					"Content-Type": "application/json"
+				}
 			});
 
 			expect(result.statusCode).toBe(200);
@@ -139,7 +139,7 @@ describe("postText", () => {
 			const mockResponseText = '{"result": "success"}';
 			mockFetch.mockResolvedValueOnce({
 				status: 201,
-				text: () => Promise.resolve(mockResponseText),
+				text: () => Promise.resolve(mockResponseText)
 			});
 
 			const result = await postRawCard(testWebhookUrl, {});
@@ -152,7 +152,7 @@ describe("postText", () => {
 		it("should handle error responses", async () => {
 			mockFetch.mockResolvedValueOnce({
 				status: 400,
-				text: () => Promise.resolve("Bad Request"),
+				text: () => Promise.resolve("Bad Request")
 			});
 
 			const result = await postRawCard(testWebhookUrl, {});
@@ -186,7 +186,7 @@ describe("postText", () => {
 		it("should create correct Teams webhook payload structure", async () => {
 			mockFetch.mockResolvedValueOnce({
 				status: 200,
-				text: () => Promise.resolve("1"),
+				text: () => Promise.resolve("1")
 			});
 
 			const testPayload = { test: "data" };
@@ -199,9 +199,9 @@ describe("postText", () => {
 				attachments: [
 					{
 						contentType: "application/vnd.microsoft.card.adaptive",
-						content: testPayload,
-					},
-				],
+						content: testPayload
+					}
+				]
 			});
 		});
 	});
@@ -210,7 +210,7 @@ describe("postText", () => {
 		it("should work end-to-end with postText", async () => {
 			mockFetch.mockResolvedValueOnce({
 				status: 200,
-				text: () => Promise.resolve("1"),
+				text: () => Promise.resolve("1")
 			});
 
 			const result = await postText(testWebhookUrl, "**Test** message");

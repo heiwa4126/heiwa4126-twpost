@@ -40,9 +40,9 @@ export async function postText(webhookUrl: string, text: string): Promise<WebHoo
 			{
 				type: "TextBlock",
 				text,
-				wrap: true,
-			},
-		],
+				wrap: true
+			}
+		]
 	};
 	return postRawCard(webhookUrl, rawCard);
 }
@@ -74,9 +74,9 @@ export async function postRawCard(webhookUrl: string, rawCard: object): Promise<
 		attachments: [
 			{
 				contentType: "application/vnd.microsoft.card.adaptive",
-				content: rawCard,
-			},
-		],
+				content: rawCard
+			}
+		]
 	});
 
 	try {
@@ -85,8 +85,8 @@ export async function postRawCard(webhookUrl: string, rawCard: object): Promise<
 			method: "POST",
 			body: encodedMsg,
 			headers: {
-				"Content-Type": "application/json",
-			},
+				"Content-Type": "application/json"
+			}
 		});
 
 		// Get response text
@@ -96,7 +96,7 @@ export async function postRawCard(webhookUrl: string, rawCard: object): Promise<
 		const result: WebHookResponse = {
 			payload: encodedMsg,
 			statusCode: response.status,
-			response: responseText,
+			response: responseText
 		};
 
 		return result;
@@ -105,7 +105,7 @@ export async function postRawCard(webhookUrl: string, rawCard: object): Promise<
 		const errorResult: WebHookResponse = {
 			payload: encodedMsg,
 			statusCode: 0,
-			response: error instanceof Error ? error.message : "Unknown error",
+			response: error instanceof Error ? error.message : "Unknown error"
 		};
 
 		return errorResult;

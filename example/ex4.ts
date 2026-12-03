@@ -16,7 +16,7 @@ const payload: IAdaptiveCard = {
 		{
 			type: "TextBlock",
 			wrap: true,
-			text: "**処理を開始しました** (ID=USO800)",
+			text: "**処理を開始しました** (ID=USO800)"
 		},
 		// ここは型チェックエラーになる。
 		// ProgressRing は最新のスキーマ(1.6.0)にも無い。でもTeamsではレンダリングされる
@@ -25,8 +25,8 @@ const payload: IAdaptiveCard = {
 			type: "ProgressRing",
 			label: "処理進行中...",
 			labelPosition: "After",
-			size: "Tiny",
-		} as unknown as IAdaptiveCard["body"][0],
+			size: "Tiny"
+		} as unknown as IAdaptiveCard["body"][0]
 	],
 	actions: [
 		{
@@ -34,14 +34,14 @@ const payload: IAdaptiveCard = {
 			iconUrl: "icon:CalendarCancel",
 			style: "destructive",
 			title: "キャンセル",
-			url: "https://api.example.com/cancel?id=uso800",
+			url: "https://api.example.com/cancel?id=uso800"
 		},
 		{
 			type: "Action.OpenUrl",
 			title: "処理の説明",
-			url: "https://api.example.com/description?id=uso800",
-		},
-	],
+			url: "https://api.example.com/description?id=uso800"
+		}
+	]
 };
 
 const result = await postCard(webhookUrl, payload);
